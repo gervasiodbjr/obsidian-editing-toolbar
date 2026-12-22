@@ -973,4 +973,6 @@ export default {
   'AI request failed with status 402 (Payment Required). Your account has insufficient credits.': 'AI 请求失败，状态码 402（需要付款）。你的账户余额不足。',
   'Required. Create a key at openrouter.ai/keys.': '必填。请在 openrouter.ai/keys 创建密钥。',
   'OpenRouter model ID in the provider/model form.': 'OpenRouter 模型 ID，格式为 provider/model。',
+  'If left empty, the OPENROUTER_API_KEY environment variable is used (desktop only).': '如果留空，则使用环境变量 OPENROUTER_API_KEY（仅限桌面端）。',
+  'Using OPENROUTER_API_KEY': '正在使用 OPENROUTER_API_KEY',
 };

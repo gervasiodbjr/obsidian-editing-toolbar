@@ -251,6 +251,10 @@ export class AIEditorManager {
     }
   }
 
+  usesOpenRouterEnvKey(): boolean {
+    return this.aiService.usesOpenRouterEnvKey();
+  }
+
   hasCustomModelApiKey(): boolean {
     return !!this.authService.customModelApiKey;
   }

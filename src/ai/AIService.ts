@@ -54,6 +54,22 @@ export class ToolbarAIService implements IAIService {
     yield* this.streamText(text, signal);
   }
 
+  /** True when the OpenRouter key comes from the environment rather than the settings. */
+  usesOpenRouterEnvKey(): boolean {
+    return !this.authService.customModelApiKey.trim() && !!this.getOpenRouterEnvKey();
+  }
+
+  private getCustomApiKey(apiFormat: CustomModelApiFormat): string {
+    const storedKey = this.authService.customModelApiKey.trim();
+    // The environment key is only ever used with OpenRouter, whose URL is fixed.
+    return storedKey || (apiFormat === "openrouter" ? this.getOpenRouterEnvKey() : "");
+  }
+
+  private getOpenRouterEnvKey(): string {
+    // Node's process object does not exist on mobile.
+    return typeof process !== "undefined" ? (process.env?.OPENROUTER_API_KEY ?? "").trim() : "";
+  }
+
   hasCustomProviderConfigured(): boolean {
     return !!this.getCustomProviderValidation().provider;
   }
@@ -498,8 +514,8 @@ export class ToolbarAIService implements IAIService {
     }
 
     const custom = this.plugin.settings.ai.customModel;
-    const customApiKey = this.authService.customModelApiKey.trim();
     const customApiFormat = custom.apiFormat ?? "openai-compatible";
+    const customApiKey = this.getCustomApiKey(customApiFormat);
     const missing: string[] = [];
 
     const baseUrl = customApiFormat === "openrouter" ? OPENROUTER_BASE_URL : custom.baseUrl.trim();
@@ -535,7 +551,7 @@ export class ToolbarAIService implements IAIService {
     if (!this.plugin.settings.ai.enableCustomModel) return null;
     const custom = this.plugin.settings.ai.customModel;
     const configuredFormat = custom.apiFormat ?? "openai-compatible";
-    const apiKey = this.authService.customModelApiKey.trim();
+    const apiKey = this.getCustomApiKey(apiFormat);
     const baseUrl = apiFormat === "openrouter" ? OPENROUTER_BASE_URL : custom.baseUrl.trim();
     if (configuredFormat !== apiFormat || !baseUrl) return null;
     if (apiFormat === "gemini" && !apiKey) {

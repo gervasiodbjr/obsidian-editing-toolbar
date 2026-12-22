@@ -969,4 +969,6 @@ export default {
   'AI request failed with status 402 (Payment Required). Your account has insufficient credits.': 'Запрос ИИ завершился со статусом 402 (требуется оплата). На счёте недостаточно средств.',
   'Required. Create a key at openrouter.ai/keys.': 'Обязательно. Создайте ключ на openrouter.ai/keys.',
   'OpenRouter model ID in the provider/model form.': 'ID модели OpenRouter в формате provider/model.',
+  'If left empty, the OPENROUTER_API_KEY environment variable is used (desktop only).': 'Если поле пустое, используется переменная окружения OPENROUTER_API_KEY (только на компьютере).',
+  'Using OPENROUTER_API_KEY': 'Используется OPENROUTER_API_KEY',
 };

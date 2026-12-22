@@ -3636,7 +3636,7 @@ export class editingToolbarSettingTab extends PluginSettingTab {
             : t('Will be stored securely in Obsidian secret storage.'))
           : t('Current Obsidian version does not support secure secret storage.');
         const apiKeyDesc = `${isOpenRouterFormat
-          ? t('Required. Create a key at openrouter.ai/keys.')
+          ? `${t('Required. Create a key at openrouter.ai/keys.')} ${t('If left empty, the OPENROUTER_API_KEY environment variable is used (desktop only).')}`
           : isGeminiFormat
           ? t('Required for the native Gemini API.')
           : t('Optional. Leave empty unless your server requires authentication.')} ${secureStorageDesc}`.trim();
@@ -3812,6 +3812,8 @@ export class editingToolbarSettingTab extends PluginSettingTab {
             text.inputEl.type = 'password';
             text.setPlaceholder(this.plugin.aiManager.hasCustomModelApiKey()
               ? t('Stored securely')
+              : isOpenRouterFormat && this.plugin.aiManager.usesOpenRouterEnvKey()
+                ? t('Using OPENROUTER_API_KEY')
               : isGeminiFormat || isOpenRouterFormat ? t('Required') : t('Optional'))
             text.setValue('').onChange(async (value) => {
               if (value.trim()) {
