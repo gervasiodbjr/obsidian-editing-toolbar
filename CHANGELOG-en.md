@@ -2,6 +2,22 @@
 
 > The Chinese changelog lives in [CHANGELOG.md](CHANGELOG.md). This file mirrors it in English; the plugin shows whichever matches your Obsidian language.
 
+## 4.1.18 (2026-12-22)
+### The OpenRouter key can come from an environment variable
+- When the API key field is empty and the format is OpenRouter, `OPENROUTER_API_KEY` is
+  used (desktop only). A key typed into the settings takes priority.
+
+## 4.1.17 (2026-12-22)
+### Security
+- Icon HTML is now filtered through an allowlist, so an imported configuration cannot run code.
+- While a custom model is enabled, AI requests never go to PKMer, not even as a fallback.
+
+### Added
+- OpenRouter as a custom API format.
+
+### Changed
+- The update notice reads the changelog from `gervasiodbjr/obsidian-editing-toolbar`.
+
 ## 4.1.16 (2026-12-09)
 ### Fixed the color palette closing before the pointer reaches a swatch in the top and Following toolbars (issues #397, #399)
 - There was a gap between the palette and its trigger button; crossing it dropped the

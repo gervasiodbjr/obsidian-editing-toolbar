@@ -1,5 +1,21 @@
 # Changelog
 
+## 4.1.18 (2026-12-22)
+### OpenRouter 密钥可从环境变量读取
+- 当 API Key 留空且接口格式为 OpenRouter 时，使用环境变量 `OPENROUTER_API_KEY`（仅限桌面端）。
+  在设置中填写的密钥优先。
+
+## 4.1.17 (2026-12-22)
+### 安全
+- 图标 HTML 现在经过白名单过滤，导入的配置无法执行代码。
+- 启用自定义模型后，AI 请求不会发送到 PKMer，也不会回退到 PKMer。
+
+### 新增
+- 自定义接口格式支持 OpenRouter。
+
+### 变更
+- 更新提示从 `gervasiodbjr/obsidian-editing-toolbar` 读取更新日志。
+
 ## 4.1.16 (2026-12-09)
 ### 修复二级菜单项 hover 无高亮背景
 .menu-item 的 background-color: transparent 规则（含 :not(.editingToolbar-Divider-Line)）
